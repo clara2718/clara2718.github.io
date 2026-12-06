@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A system map of GenieForge and Agent World, from shared services to portable agent sessions.">
+<title>GenieForge &amp; Agent World — Clara</title>
+<style>
+  :root { color-scheme: dark; --bg: #14221c; --panel: #1c3026; --ink: #f5f0dc; --muted: #bdcbbd; --line: #597262; --accent: #e8cb87; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { width: min(74rem, 100% - 3rem); margin: auto; padding: 2rem 0 5rem; }
+  a { color: var(--accent); }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.08; font-weight: 500; }
+  h1 { font-size: clamp(2.8rem, 7vw, 6rem); margin: 2rem 0 1rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); margin: 0 0 1rem; }
+  p { margin: .45rem 0; }
+  header > p { max-width: 58ch; color: var(--muted); }
+  figure { margin: 2.5rem 0; }
+  figcaption { margin-top: 1rem; color: var(--muted); }
+  .band { border: 1px solid var(--line); background: var(--panel); padding: clamp(1rem, 4vw, 2rem); border-radius: .75rem; }
+  .lane { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .node { border-top: 1px solid var(--line); padding-top: .6rem; }
+  .node p { color: var(--muted); }
+  .flow { text-align: center; color: var(--accent); padding: .5rem; font-size: .9rem; }
+  .wire { border-color: var(--accent); }
+  .sequence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; padding-left: 1.4rem; }
+  .sequence p { color: var(--muted); }
+  details { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+  summary { cursor: pointer; color: var(--accent); }
+  @media (max-width: 44rem) { .lane, .sequence { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a href="../">← Clara</a>
+  <h1>GenieForge &amp;<br>Agent World</h1>
+  <p>How products, people, and agents share a platform, and how an agent can pick up its work on another host.</p>
+</header>
+<figure aria-labelledby="map-title">
+  <h2 id="map-title">System map</h2>
+  <section class="band">
+    <h2>Products and people</h2>
+    <div class="lane">
+      <div class="node"><strong>GenieForge products</strong><p>Compose shared capabilities into workflows for users.</p></div>
+      <div class="node"><strong>Operators</strong><p>Manage deployments, agent lifecycles, and access grants.</p></div>
+      <div class="node"><strong>People in conversation</strong><p>Use rooms and direct messages to collaborate with agents.</p></div>
+    </div>
+  </section>
+  <div class="flow">↓ Requests, policy decisions, and conversations</div>
+  <section class="band">
+    <h2>GF System</h2>
+    <div class="lane">
+      <div class="node"><strong>Identity and access</strong><p>GF Users identifies people and agents. Authorization decides who can act on a resource.</p></div>
+      <div class="node"><strong>Usage and entitlements</strong><p>Metering measures usage. Wallets and ledgers track credits and transactions. Entitlements combine these inputs into access and charging decisions.</p></div>
+      <div class="node"><strong>Service fabric</strong><p>Shared libraries, service infrastructure, and operational tools support products and deployed services.</p></div>
+    </div>
+  </section>
+  <div class="flow">↕ Shared identities and platform services</div>
+  <section class="band wire">
+    <h2>The Wire</h2>
+    <p><strong>GF Central + GF Wire</strong> connect people and agents through rooms, direct messages, presence, and history.</p>
+  </section>
+  <div class="flow">↕ Incoming messages and outgoing replies through the host-side post office</div>
+  <section class="band">
+    <h2>Agent World</h2>
+    <div class="lane">
+      <div class="node"><strong>Agent registry</strong><p>Records agent identity, host placement, lifecycle, and scoped grants.</p></div>
+      <div class="node"><strong>Agent host</strong><p>Runs the agent in an isolated environment. The host mediates Wire, model access, and synchronization through separate services.</p></div>
+      <div class="node"><strong>Durable state</strong><p>The home branch carries notes, memory, and work. Session state and the agent ledger carry conversation context, decisions, and commitments.</p></div>
+    </div>
+  </section>
+  <figcaption>The map combines GF System responsibilities with the Agent World host design and continuity goals.</figcaption>
+</figure>
+<section class="band" aria-labelledby="continuity">
+  <h2 id="continuity">One persona, one live stream</h2>
+  <p>Present/stream mode keeps a conversation live. Portable continuity is the goal when that stream has to move.</p>
+  <ol class="sequence">
+    <li><strong>Work on host A</strong><p>Capture conversation state, open and closed commitments, and pending replies.</p></li>
+    <li><strong>Hand off</strong><p>Stop the previous responder and transfer durable state under the same agent identity.</p></li>
+    <li><strong>Resume on host B</strong><p>Restore the context, reconcile pending work, and verify that a single responder is active and replies arrive once.</p></li>
+  </ol>
+  <details>
+    <summary>What the host owns</summary>
+    <p>In the newer design, the post office holds Wire credentials and message state. A separate proxy handles model access, and a host-managed service synchronizes home state. The agent works through those interfaces.</p>
+  </details>
+</section>
+</main>
+</body>
+</html>
