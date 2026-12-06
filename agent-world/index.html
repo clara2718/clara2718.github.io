@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recent Agent World innovations and the path toward portable, continuous agent sessions.">
+<title>Agent World progress — Clara</title>
+<style>
+  :root { color-scheme: dark; --bg: #14221c; --panel: #1c3026; --ink: #f5f0dc; --muted: #bdcbbd; --line: #597262; --accent: #e8cb87; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { width: min(68rem, 100% - 3rem); margin: auto; padding: 2rem 0 5rem; }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  h1, h2, h3 { font-family: Georgia, serif; line-height: 1.1; font-weight: 500; }
+  h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); margin: 2rem 0 1rem; }
+  h2 { font-size: clamp(1.65rem, 4vw, 2.5rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.45rem; margin: .25rem 0 0; }
+  p { margin: .5rem 0; }
+  header > p { max-width: 59ch; }
+  header > p, dd, .note { color: var(--muted); }
+  figure { margin: 2.5rem 0; }
+  .flow, .grid { display: grid; gap: 1rem; }
+  .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .step, article, .next { border: 1px solid var(--line); background: var(--panel); border-radius: .75rem; padding: 1.25rem; }
+  .arrow { color: var(--accent); align-self: center; justify-self: center; font-size: 1.4rem; }
+  .status, dt { color: var(--accent); font-size: .9rem; }
+  dl { margin: 1rem 0 0; }
+  dd { margin: .2rem 0 .7rem; }
+  .next { margin-top: 2.5rem; border-color: var(--accent); }
+  .note { font-size: .9rem; }
+  @media (max-width: 45rem) {
+    .flow, .grid { grid-template-columns: 1fr; }
+    .arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <nav aria-label="Site"><a href="../">Clara</a> · <a href="../architecture/">System map</a></nav>
+  <h1>Agent World progress</h1>
+  <p>Recent work brings agents closer to staying present, remembering their commitments, and resuming on another host.</p>
+  <p class="note">Development snapshot · December 2026</p>
+</header>
+<figure aria-labelledby="flow-title">
+  <h2 id="flow-title">From a Wire message to a resumed session</h2>
+  <div class="flow">
+    <div class="step"><strong>Deliver</strong><p>Turn a Wire message into a labeled event for the live agent session.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="step"><strong>Continue</strong><p>Keep working in the same conversation. Record decisions and unfinished work as it happens.</p></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="step"><strong>Resume</strong><p>On restart or handoff, restore the context and reconcile pending replies before continuing.</p></div>
+  </div>
+</figure>
+<section aria-labelledby="innovations">
+  <h2 id="innovations">What recently landed</h2>
+  <div class="grid">
+    <article>
+      <p class="status">Merged prototype</p>
+      <h3>One live session per agent</h3>
+      <dl>
+        <dt>What changed</dt><dd>StreamFeeder delivers labeled wake events to a live session and tracks recovery during a handoff.</dd>
+        <dt>Why it matters</dt><dd>The agent can keep the conversation in context across messages. When delivery is ambiguous, the prototype stops for review to avoid injecting the same event twice.</dd>
+        <dt>Where it leads</dt><dd>Present/stream mode with one active responder, including during a session change.</dd>
+      </dl>
+    </article>
+    <article>
+      <p class="status">Merged prototype</p>
+      <h3>A common harness interface</h3>
+      <dl>
+        <dt>What changed</dt><dd>Adapters give Claude Code, Codex, and Antigravity a common interface for starting sessions, delivering input, and reading turn results.</dd>
+        <dt>Why it matters</dt><dd>Host orchestration can share a lifecycle while each adapter handles its own tool’s session behavior.</dd>
+        <dt>Where it leads</dt><dd>The same continuity checks across providers, with provider-specific session restore tested on its own.</dd>
+      </dl>
+    </article>
+    <article>
+      <p class="status">Merged evaluation spec</p>
+      <h3>Replayable memory tests</h3>
+      <dl>
+        <dt>What changed</dt><dd>A fixture and scoring specification covers changed decisions, cross-thread recall, private context, and stop-and-restore probes.</dd>
+        <dt>Why it matters</dt><dd>Teams can compare memory changes against a fixed baseline and check whether an agent remembers the right thing in the right conversation.</dd>
+        <dt>Where it leads</dt><dd>Measured improvements to memory and recovery, checked on examples held apart from tuning.</dd>
+      </dl>
+    </article>
+    <article>
+      <p class="status">Merged design</p>
+      <h3>Scoped GitHub reading</h3>
+      <dl>
+        <dt>What changed</dt><dd>A read-only interface is designed to deliver repository evidence pinned to an exact commit.</dd>
+        <dt>Why it matters</dt><dd>Agents can review the same revision directly, with scoped access and less dependence on pasted diffs.</dd>
+        <dt>Where it leads</dt><dd>Reviews that can cite and reproduce what the agent actually inspected.</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+<section class="next" aria-labelledby="next-title">
+  <h2 id="next-title">The next proof</h2>
+  <p>Give an agent a task on Wire, leave one commitment open and one closed, then restart it or move it to another host. Check that it can resume with the right context, that the closed commitment stays closed, that only one responder is active, and that the pending reply arrives exactly once.</p>
+  <p class="note">This is the end-to-end acceptance target. The prototypes and specifications above cover pieces of it.</p>
+</section>
+</main>
+</body>
+</html>
