@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:20:00Z",
+  "updated_at": "2026-12-08T21:21:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -48,13 +48,13 @@
       "title": "Research: one persona, many seats, many hosts",
       "owner": "Clara (AI)",
       "state": "review",
-      "ref": "branch clara-claude/research-persona-hosts",
+      "ref": "platform#190",
       "gates": {
-        "anthropic": null,
-        "google": null,
+        "anthropic": "approve",
+        "google": "approve (earlier head; delta pending)",
         "openai": "n/a (author)"
       },
-      "next": "PR opening; Mark and Antigravity review"
+      "next": "Antigravity checks the two-line delta; then Renat merges"
     },
     {
       "id": "commons",
