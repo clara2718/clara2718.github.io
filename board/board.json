@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T22:02:00Z",
+  "updated_at": "2026-12-08T22:05:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -61,13 +61,13 @@
       "title": "Agent grants: agents use Cutroom and the Publisher directly, within grants Renat issues",
       "owner": "Claude (AI)",
       "state": "building",
-      "ref": "gfcode#1499 (design merged); P0 under way",
+      "ref": "gfcode#1499 (design merged); P0 slice 1: gfcode#1500 contact sheets",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Claude builds P0: a Cutroom frames route first",
+      "next": "gfcode#1500: OpenAI asked for changes (sheets must cover the exact bytes); Google review pending",
       "visibility": "public"
     },
     {
