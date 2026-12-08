@@ -122,7 +122,7 @@ function render(){
   document.getElementById('lanes').innerHTML=LANES.map(([k,lab])=>{const xs=tr.filter(t=>t.state===k);if(!xs.length)return'';
     return `<div class="lane"><h3><b>${lab}</b> · ${xs.length}</h3>${xs.map(t=>`<div class="tr ${k==='waiting_renat'?'wr':''}"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.owner)}${t.ref?' · '+esc(t.ref):''}</div>${t.next?`<div class="nx">Next: ${esc(t.next)}</div>`:''}${t.gates?`<div class="gates">${['anthropic','google','openai'].filter(g=>g in t.gates).map(g=>gate(g,t.gates[g])).join('')}</div>`:''}</div>`).join('')}</div>`}).join('');
   const asks=pub?[]:B.waiting_on_renat;
-  document.querySelector('.asks').hidden=pub;
+  document.querySelector('.asks').hidden=pub||!asks.length;
   document.getElementById('asks').innerHTML=asks.map(a=>`<div class="ask"><div class="a">${esc(a.ask)}</div><div class="w">${esc(a.where)}</div><div class="u">${esc(a.unlocks)}</div></div>`).join('');
   const shown=pub?{...B,tracks:tr,waiting_on_renat:[]}:B;
   document.getElementById('raw').textContent=JSON.stringify(shown,null,2);
