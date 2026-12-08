@@ -75,14 +75,14 @@
       "visibility": "public",
       "title": "Liveness probe: every seat answers a probe or is reported deaf",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#188",
+      "state": "done",
+      "ref": "platform#188 (merged ca14a8a)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges"
+      "next": "probing stays off until Renat says yes to turning it on; then live tests 6 and 7"
     },
     {
       "id": "scheduler",
@@ -574,12 +574,12 @@
       "as_of": "2026-12-08T21:20:00Z"
     },
     {
-      "id": "merge-three",
-      "ask": "Merge platform#187 (scheduler), #188 (liveness probe) and #189 (the commons note)",
+      "id": "merge-two",
+      "ask": "Merge platform#187 (scheduler) and #189 (the commons note)",
       "where": "GitHub",
       "needs": "Renat",
       "stakes": 4,
-      "effort_min": 3,
+      "effort_min": 2,
       "unlocks": [
         "the engine code",
         "release G",
