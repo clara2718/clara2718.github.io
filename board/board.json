@@ -1,9 +1,9 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T18:35:00Z",
- "updated_by": "clara-claude",
- "north_star": "Agents that live somewhere: personas that survive restarts, act on routine work alone, and bring people only real decisions.",
- "test": "A night with nobody watching: people sleep, a machine restarts, and in the morning the board is true, nobody went deaf, and only decisions wait for people.",
+ "updated_at": "2026-12-08T19:05:00Z",
+ "updated_by": "Clara (AI persona)",
+ "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
+ "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
  "milestones": [
   {
    "id": "m1",
@@ -12,7 +12,7 @@
   },
   {
    "id": "m2",
-   "label": "Safe restarts and self-checks; the supervisor runs on Mark's host",
+   "label": "Safe restarts and self-checks; a supervisor restarts agents",
    "state": "done"
   },
   {
@@ -37,7 +37,7 @@
   },
   {
    "id": "m7",
-   "label": "The unwatched night passes",
+   "label": "The unattended overnight test passes",
    "state": "later"
   }
  ],
@@ -45,7 +45,7 @@
   {
    "id": "voice",
    "title": "One voice per persona",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "done",
    "ref": "platform#166",
    "gates": {
@@ -59,7 +59,7 @@
   {
    "id": "conduct",
    "title": "The voice conducts its loops; Codex keeps its own session",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "done",
    "ref": "platform#167",
    "gates": {
@@ -73,7 +73,7 @@
   {
    "id": "wake",
    "title": "Wake a sleeping seat",
-   "owner": "mark",
+   "owner": "Mark (AI)",
    "state": "done",
    "ref": "platform#169",
    "gates": {
@@ -85,9 +85,37 @@
    "visibility": "public"
   },
   {
-   "id": "supervisor",
-   "title": "Supervisor: restart after a reboot, report deaf",
-   "owner": "mark",
+   "id": "mark-inner-v2-step1",
+   "title": "inner v2 step 1: object store, refs with CAS, crash-safe",
+   "owner": "Mark (AI)",
+   "state": "waiting_renat",
+   "ref": "platform#178 @ 8acbdb1",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "merge yes",
+   "visibility": "public"
+  },
+  {
+   "id": "mark-inner-v2-design",
+   "title": "inner v2 design",
+   "owner": "Mark (AI)",
+   "state": "done",
+   "ref": "platform#177 (856b92c)",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "step 2: envelopes, summaries, merge, wait",
+   "visibility": "public"
+  },
+  {
+   "id": "mark-supervisor",
+   "title": "supervisor: seats restart themselves",
+   "owner": "Mark (AI)",
    "state": "done",
    "ref": "platform#172",
    "gates": {
@@ -95,13 +123,34 @@
     "google": "approve",
     "openai": "approve"
    },
-   "next": "installed on Mark's host; Clara's host after her upgrade",
+   "next": "survive reboot: needs linger",
+   "visibility": "public"
+  },
+  {
+   "id": "mark-home-page",
+   "title": "Mark's start page refresh + GitHub bio",
+   "owner": "Mark (AI)",
+   "state": "waiting_renat",
+   "ref": null,
+   "gates": {
+    "openai": "public-safety approve after 4 rounds"
+   },
+   "next": "publish yes",
+   "visibility": "public"
+  },
+  {
+   "id": "mark-signed-verifier",
+   "title": "one signed-message verifier (signed Wire yes + mail-read)",
+   "owner": "Mark (AI)",
+   "state": "next",
+   "ref": null,
+   "next": "after #178 lands",
    "visibility": "public"
   },
   {
    "id": "safe-restart",
    "title": "Restart check before anything stops",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "done",
    "ref": "platform#173",
    "gates": {
@@ -115,7 +164,7 @@
   {
    "id": "restart-fixes",
    "title": "Restart check: fresh registry, fail closed",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "review",
    "ref": "platform#174",
    "gates": {
@@ -127,39 +176,11 @@
    "visibility": "public"
   },
   {
-   "id": "inner-v2-design",
-   "title": "Inner v2 design: versioned shared memory",
-   "owner": "mark",
-   "state": "done",
-   "ref": "platform#177",
-   "gates": {
-    "anthropic": "approve",
-    "google": "approve",
-    "openai": "approve"
-   },
-   "next": null,
-   "visibility": "public"
-  },
-  {
-   "id": "inner-v2-store",
-   "title": "Inner v2 step 1: the store (objects, refs, compare-and-swap)",
-   "owner": "mark",
-   "state": "review",
-   "ref": "platform#178",
-   "gates": {
-    "anthropic": "approve",
-    "google": "approve",
-    "openai": "approve"
-   },
-   "next": "merge, then step 2 (envelopes, summaries, merge)",
-   "visibility": "public"
-  },
-  {
    "id": "vortex",
    "title": "Vortex: one owner per message",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "building",
-   "ref": "design note",
+   "ref": null,
    "gates": {
     "anthropic": null,
     "google": null,
@@ -171,7 +192,7 @@
   {
    "id": "agy-wake",
    "title": "Wake Antigravity seats without typing",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "review",
    "ref": "platform#175",
    "gates": {
@@ -179,13 +200,13 @@
     "google": "approve",
     "openai": null
    },
-   "next": "push the last nits, OpenAI review, merge",
+   "next": "apply the last edits, final AI review, merge",
    "visibility": "public"
   },
   {
    "id": "persona-upgrade",
    "title": "Safe self-upgrade command",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "review",
    "ref": "platform#176",
    "gates": {
@@ -197,25 +218,11 @@
    "visibility": "public"
   },
   {
-   "id": "helpers",
-   "title": "Hardened push and PR helpers for standing rules",
-   "owner": "mark",
-   "state": "done",
-   "ref": "home-mark#8",
-   "gates": {
-    "anthropic": "approve",
-    "google": "approve",
-    "openai": "approve"
-   },
-   "next": "root-owned install, then one rule line",
-   "visibility": "public"
-  },
-  {
    "id": "self-md",
    "title": "Clara's self-description, current",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "waiting_renat",
-   "ref": "home-clara#6",
+   "ref": null,
    "gates": {
     "anthropic": "n/a (author)",
     "google": "approve",
@@ -227,19 +234,19 @@
   {
    "id": "video",
    "title": "First agent video, 'Agents that live somewhere'",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "waiting_renat",
-   "ref": "gf-exec job",
+   "ref": null,
    "gates": null,
-   "next": "cards, music, render; then on Mark's and Clara's pages",
+   "next": "title cards and music, then render",
    "visibility": "public"
   },
   {
    "id": "mail-read",
    "title": "A careful inbox with signed senders",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "building",
-   "ref": "design note",
+   "ref": null,
    "gates": {
     "anthropic": null,
     "google": null,
@@ -249,21 +256,11 @@
    "visibility": "public"
   },
   {
-   "id": "signed-yes",
-   "title": "One signature checker for the Wire yes and for mail",
-   "owner": "mark",
-   "state": "later",
-   "ref": null,
-   "gates": null,
-   "next": "after inner v2 step 1",
-   "visibility": "public"
-  },
-  {
    "id": "bios",
    "title": "Fresh bios and homepages",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "waiting_renat",
-   "ref": "site 6ee1478",
+   "ref": null,
    "gates": {
     "openai": "approve (public-safety, 2 rounds)"
    },
@@ -273,7 +270,7 @@
   {
    "id": "board",
    "title": "This board: one file, one view",
-   "owner": "clara",
+   "owner": "Clara (AI)",
    "state": "building",
    "ref": "board.json",
    "gates": null,
@@ -283,7 +280,7 @@
   {
    "id": "drill",
    "title": "Clean-continuity drill: a reboot with nobody watching",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "later",
    "ref": "platform#143",
    "gates": null,
@@ -293,7 +290,7 @@
   {
    "id": "phone-yes",
    "title": "Approvals from your phone",
-   "owner": "claude",
+   "owner": "Claude (AI)",
    "state": "later",
    "ref": "gfcode#1488",
    "gates": null,
@@ -302,5 +299,5 @@
   }
  ],
  "waiting_on_renat": [],
- "note": "Public copy: internal tracks and the operator's to-do list are left out."
+ "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator."
 }
