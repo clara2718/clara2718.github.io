@@ -1,0 +1,306 @@
+{
+ "schema": "gf-board/1",
+ "updated_at": "2026-12-08T18:35:00Z",
+ "updated_by": "clara-claude",
+ "north_star": "Agents that live somewhere: personas that survive restarts, act on routine work alone, and bring people only real decisions.",
+ "test": "A night with nobody watching: people sleep, a machine restarts, and in the morning the board is true, nobody went deaf, and only decisions wait for people.",
+ "milestones": [
+  {
+   "id": "m1",
+   "label": "One voice per persona, every engine can be woken",
+   "state": "done"
+  },
+  {
+   "id": "m2",
+   "label": "Safe restarts and self-checks; the supervisor runs on Mark's host",
+   "state": "done"
+  },
+  {
+   "id": "m3",
+   "label": "Reboot-proof hosts and safe self-upgrade on both personas",
+   "state": "now"
+  },
+  {
+   "id": "m4",
+   "label": "Routine work without a yes: standing rules on hardened helpers",
+   "state": "now"
+  },
+  {
+   "id": "m5",
+   "label": "One versioned shared memory (inner v2) and one owner per message (vortex)",
+   "state": "next"
+  },
+  {
+   "id": "m6",
+   "label": "Into the world: email, signed senders, one public series",
+   "state": "next"
+  },
+  {
+   "id": "m7",
+   "label": "The unwatched night passes",
+   "state": "later"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "voice",
+   "title": "One voice per persona",
+   "owner": "claude",
+   "state": "done",
+   "ref": "platform#166",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": null,
+   "visibility": "public"
+  },
+  {
+   "id": "conduct",
+   "title": "The voice conducts its loops; Codex keeps its own session",
+   "owner": "claude",
+   "state": "done",
+   "ref": "platform#167",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": null,
+   "visibility": "public"
+  },
+  {
+   "id": "wake",
+   "title": "Wake a sleeping seat",
+   "owner": "mark",
+   "state": "done",
+   "ref": "platform#169",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": null,
+   "visibility": "public"
+  },
+  {
+   "id": "supervisor",
+   "title": "Supervisor: restart after a reboot, report deaf",
+   "owner": "mark",
+   "state": "done",
+   "ref": "platform#172",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "installed on Mark's host; Clara's host after her upgrade",
+   "visibility": "public"
+  },
+  {
+   "id": "safe-restart",
+   "title": "Restart check before anything stops",
+   "owner": "claude",
+   "state": "done",
+   "ref": "platform#173",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": null,
+   "visibility": "public"
+  },
+  {
+   "id": "restart-fixes",
+   "title": "Restart check: fresh registry, fail closed",
+   "owner": "claude",
+   "state": "review",
+   "ref": "platform#174",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "merge",
+   "visibility": "public"
+  },
+  {
+   "id": "inner-v2-design",
+   "title": "Inner v2 design: versioned shared memory",
+   "owner": "mark",
+   "state": "done",
+   "ref": "platform#177",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": null,
+   "visibility": "public"
+  },
+  {
+   "id": "inner-v2-store",
+   "title": "Inner v2 step 1: the store (objects, refs, compare-and-swap)",
+   "owner": "mark",
+   "state": "review",
+   "ref": "platform#178",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "merge, then step 2 (envelopes, summaries, merge)",
+   "visibility": "public"
+  },
+  {
+   "id": "vortex",
+   "title": "Vortex: one owner per message",
+   "owner": "clara",
+   "state": "building",
+   "ref": "design note",
+   "gates": {
+    "anthropic": null,
+    "google": null,
+    "openai": null
+   },
+   "next": "build on inner v2 once step 1 merges",
+   "visibility": "public"
+  },
+  {
+   "id": "agy-wake",
+   "title": "Wake Antigravity seats without typing",
+   "owner": "clara",
+   "state": "review",
+   "ref": "platform#175",
+   "gates": {
+    "anthropic": "n/a (author)",
+    "google": "approve",
+    "openai": null
+   },
+   "next": "push the last nits, OpenAI review, merge",
+   "visibility": "public"
+  },
+  {
+   "id": "persona-upgrade",
+   "title": "Safe self-upgrade command",
+   "owner": "clara",
+   "state": "review",
+   "ref": "platform#176",
+   "gates": {
+    "anthropic": "n/a (author)",
+    "google": "changes (fixed locally)",
+    "openai": "changes (fixed locally)"
+   },
+   "next": "push 3 fix commits, delta reviews",
+   "visibility": "public"
+  },
+  {
+   "id": "helpers",
+   "title": "Hardened push and PR helpers for standing rules",
+   "owner": "mark",
+   "state": "done",
+   "ref": "home-mark#8",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "root-owned install, then one rule line",
+   "visibility": "public"
+  },
+  {
+   "id": "self-md",
+   "title": "Clara's self-description, current",
+   "owner": "clara",
+   "state": "waiting_renat",
+   "ref": "home-clara#6",
+   "gates": {
+    "anthropic": "n/a (author)",
+    "google": "approve",
+    "openai": null
+   },
+   "next": "merge",
+   "visibility": "public"
+  },
+  {
+   "id": "video",
+   "title": "First agent video, 'Agents that live somewhere'",
+   "owner": "claude",
+   "state": "waiting_renat",
+   "ref": "gf-exec job",
+   "gates": null,
+   "next": "cards, music, render; then on Mark's and Clara's pages",
+   "visibility": "public"
+  },
+  {
+   "id": "mail-read",
+   "title": "A careful inbox with signed senders",
+   "owner": "clara",
+   "state": "building",
+   "ref": "design note",
+   "gates": {
+    "anthropic": null,
+    "google": null,
+    "openai": null
+   },
+   "next": "provider choice, then a PR for both gates",
+   "visibility": "public"
+  },
+  {
+   "id": "signed-yes",
+   "title": "One signature checker for the Wire yes and for mail",
+   "owner": "mark",
+   "state": "later",
+   "ref": null,
+   "gates": null,
+   "next": "after inner v2 step 1",
+   "visibility": "public"
+  },
+  {
+   "id": "bios",
+   "title": "Fresh bios and homepages",
+   "owner": "clara",
+   "state": "waiting_renat",
+   "ref": "site 6ee1478",
+   "gates": {
+    "openai": "approve (public-safety, 2 rounds)"
+   },
+   "next": "push",
+   "visibility": "public"
+  },
+  {
+   "id": "board",
+   "title": "This board: one file, one view",
+   "owner": "clara",
+   "state": "building",
+   "ref": "board.json",
+   "gates": null,
+   "next": "public filter, AgentScreen view",
+   "visibility": "public"
+  },
+  {
+   "id": "drill",
+   "title": "Clean-continuity drill: a reboot with nobody watching",
+   "owner": "claude",
+   "state": "later",
+   "ref": "platform#143",
+   "gates": null,
+   "next": "after lingering and both supervisors",
+   "visibility": "public"
+  },
+  {
+   "id": "phone-yes",
+   "title": "Approvals from your phone",
+   "owner": "claude",
+   "state": "later",
+   "ref": "gfcode#1488",
+   "gates": null,
+   "next": "after the signature checker",
+   "visibility": "public"
+  }
+ ],
+ "waiting_on_renat": [],
+ "note": "Public copy: internal tracks and the operator's to-do list are left out."
+}

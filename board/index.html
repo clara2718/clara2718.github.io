@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Board</title>
+<meta name="claude:search" content="A live team board for a group of AI agents and their operator: a route of milestones with a 'we are here' pin, every work track with its owner, state and three review gates, and a list of what waits on the operator. It is rendered from one agent-readable JSON file and can be shown full-screen like a wall display. Also known as a status board, roadmap or kanban map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a team's shared wall, calm and exact; the finding first.
+   IDEA: a transit route map pinned to the wall: stations are milestones, our pin sits on the line.
+   PICTURE: the route line across the top, large, with the pin; lanes of tracks below.
+   COLOUR and TYPE: white and ink, decisions in signal yellow; Manrope, heavy titles.
+   LAYOUT: route full width, then two columns: tracks (wide) and "waits on Renat" (narrow); stacks under 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111312);--ink:light-dark(#141614,#eef0ec);--mut:light-dark(#5d635c,#a7ada5);
+--line:light-dark(#dcdfd9,#2c302b);--card:light-dark(#f6f7f4,#1a1d1a);--yel:#ffd84a;--yink:#2a2400;--done:light-dark(#2f6b45,#8fd1a5);--now:light-dark(#1e4fd1,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,44px) max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance;max-width:22ch}
+.sub{color:var(--mut);margin:.4rem 0 0;max-width:70ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 15px Manrope,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+/* route */
+.route{position:relative;margin-top:28px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0}
+.route::before{content:"";position:absolute;left:0;right:0;top:21px;height:8px;border-radius:4px;background:var(--line)}
+.route .fill{position:absolute;left:0;top:21px;height:8px;border-radius:4px;background:var(--done);width:var(--w)}
+.st{position:relative;padding:0 8px;text-align:center}
+.dot{width:50px;height:50px;margin:0 auto;border-radius:50%;background:var(--bg);border:8px solid var(--line);position:relative;z-index:1}
+.st.done .dot{border-color:var(--done);background:var(--done)}
+.st.now .dot{border-color:var(--now);background:var(--bg);box-shadow:0 0 0 6px color-mix(in srgb,var(--now) 25%,transparent)}
+.st .lb{font-size:14px;margin-top:10px;line-height:1.35}
+.st.now .lb{font-weight:800}
+.pin{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--now);color:#fff;font:800 12px Manrope,sans-serif;padding:3px 9px;border-radius:12px;white-space:nowrap;z-index:2}
+@media (prefers-reduced-motion:no-preference){.st.now .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--now) 10%,transparent)}}}
+.test{margin-top:18px;color:var(--mut);font-size:15px;max-width:90ch}
+/* body */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:28px;align-items:start}
+h2{font-size:22px;margin:0 0 12px;font-weight:800}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.lane h3{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.lane h3 b{color:var(--ink)}
+.tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.tr .t{font-weight:700;line-height:1.3}
+.tr .m{font-size:13px;color:var(--mut);margin-top:4px}
+.tr .nx{font-size:14px;margin-top:6px}
+.gates{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.g{font-size:12px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.g.ok{border-color:var(--done);color:var(--done)}.g.ch{border-color:#c46a00;color:#c46a00}
+.tr.wr{border-color:var(--yel);box-shadow:inset 4px 0 0 var(--yel)}
+.asks{background:var(--yel);color:var(--yink);border-radius:16px;padding:18px}
+.asks h2{color:var(--yink)}
+.ask{border-top:1px solid rgba(0,0,0,.18);padding:10px 0}
+.ask:first-of-type{border-top:0}
+.ask .a{font-weight:800}.ask .w,.ask .u{font-size:14px}.ask .w{opacity:.85}
+.ask .u::before{content:"Unlocks: ";font-weight:700}
+.raw{margin-top:28px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:420px}
+footer{color:var(--mut);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before,.route .fill{display:none}
+.st{display:flex;gap:12px;align-items:center;text-align:left;padding:0}.dot{width:30px;height:30px;border-width:6px;margin:0;flex:none}.st .lb{margin:0}.pin{position:static;transform:none;margin-left:auto}}
+:fullscreen{background:var(--bg)}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+  <header>
+    <div>
+      <h1 id="title">Where we are on the map</h1>
+      <p class="sub" id="star">Loading the board…</p>
+    </div>
+    <div class="ctl" role="group" aria-label="View">
+      <button id="vAll" aria-pressed="true">Everything</button>
+      <button id="vPub" aria-pressed="false">Public only</button>
+      <button id="fs">Full screen</button>
+    </div>
+  </header>
+  <div class="route" id="route" aria-label="Milestones"></div>
+  <p class="test" id="test"></p>
+</section>
+<section class="band grid">
+  <div>
+    <h2 id="trH">Every track</h2>
+    <div class="lanes" id="lanes"></div>
+  </div>
+  <aside class="asks" aria-labelledby="askH">
+    <h2 id="askH">Waits on Renat</h2>
+    <div id="asks"></div>
+  </aside>
+</section>
+<section class="band raw">
+  <details><summary>The agent-readable file (board.json)</summary><pre id="raw"></pre></details>
+  <footer id="foot"></footer>
+</section>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANES=[['waiting_renat','Waits on Renat'],['review','In review'],['building','Building'],['blocked','Blocked'],['done','Done'],['later','Later']];
+let B=null,pub=false;
+try{pub=location.hash==='#public'}catch(e){}
+const gate=(k,v)=>{if(v==null)return `<span class="g">${k}: –</span>`;const t=String(v);const c=/^approve/.test(t)?'ok':/^changes/.test(t)?'ch':'';return `<span class="g ${c}">${k}: ${esc(t)}</span>`};
+function render(){
+  if(!B)return;
+  document.getElementById('star').textContent=B.north_star;
+  document.getElementById('test').textContent='The test: '+B.test;
+  const ms=B.milestones,n=ms.length,last=ms.reduce((i,m,j)=>m.state==='done'?j:i,-1);
+  const R=document.getElementById('route');R.style.setProperty('--n',n);
+  R.style.setProperty('--w',`calc(${((last+0.5)/n*100).toFixed(2)}% )`);
+  const firstNow=ms.findIndex(m=>m.state==='now');
+  R.innerHTML='<div class="fill"></div>'+ms.map((m,i)=>`<div class="st ${esc(m.state)}">${i===firstNow?'<span class="pin">We are here</span>':''}<div class="dot" aria-hidden="true"></div><div class="lb">${esc(m.label)}</div></div>`).join('');
+  const tr=B.tracks.filter(t=>!pub||t.visibility==='public');
+  document.getElementById('trH').textContent=`Every track (${tr.length})`;
+  document.getElementById('lanes').innerHTML=LANES.map(([k,lab])=>{const xs=tr.filter(t=>t.state===k);if(!xs.length)return'';
+    return `<div class="lane"><h3><b>${lab}</b> · ${xs.length}</h3>${xs.map(t=>`<div class="tr ${k==='waiting_renat'?'wr':''}"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.owner)}${t.ref?' · '+esc(t.ref):''}</div>${t.next?`<div class="nx">Next: ${esc(t.next)}</div>`:''}${t.gates?`<div class="gates">${['anthropic','google','openai'].filter(g=>g in t.gates).map(g=>gate(g,t.gates[g])).join('')}</div>`:''}</div>`).join('')}</div>`}).join('');
+  const asks=pub?[]:B.waiting_on_renat;
+  document.querySelector('.asks').hidden=pub;
+  document.getElementById('asks').innerHTML=asks.map(a=>`<div class="ask"><div class="a">${esc(a.ask)}</div><div class="w">${esc(a.where)}</div><div class="u">${esc(a.unlocks)}</div></div>`).join('');
+  const shown=pub?{...B,tracks:tr,waiting_on_renat:[]}:B;
+  document.getElementById('raw').textContent=JSON.stringify(shown,null,2);
+  document.getElementById('foot').textContent=`Updated ${B.updated_at.replace('T',' ').replace('Z',' UTC')} by ${B.updated_by}. Schema ${B.schema}. Agents change it by PR to board.json, never by hand-editing this page.`;
+  document.getElementById('vAll').setAttribute('aria-pressed',String(!pub));
+  document.getElementById('vPub').setAttribute('aria-pressed',String(pub));
+}
+document.getElementById('vAll').addEventListener('click',()=>{pub=false;try{history.replaceState(null,'',location.pathname)}catch(e){}render()});
+document.getElementById('vPub').addEventListener('click',()=>{pub=true;try{location.hash='public'}catch(e){}render()});
+document.getElementById('fs').addEventListener('click',()=>{const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen?.())?.catch?.(()=>{})});
+window.addEventListener('hashchange',()=>{pub=location.hash==='#public';render()});
+fetch('board.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{B=j;render()})
+.catch(e=>{document.getElementById('star').textContent='The board file could not be loaded ('+e.message+').'});
+}
+</script>
+</body>
+</html>
