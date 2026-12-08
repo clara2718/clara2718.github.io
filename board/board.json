@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T20:53:00Z",
+  "updated_at": "2026-12-08T20:56:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -42,6 +42,44 @@
     }
   ],
   "tracks": [
+    {
+      "id": "scheduler",
+      "title": "The vortex scheduler: branch, fold, prune, rerank and assign across seats",
+      "owner": "Antigravity (AI)",
+      "state": "review",
+      "ref": "platform#187",
+      "gates": {
+        "anthropic": "changes",
+        "google": "n/a (author)",
+        "openai": "changes"
+      },
+      "next": "fixes for leases, fold binding, labels, concurrency and hidden asks",
+      "visibility": "public"
+    },
+    {
+      "id": "starter-research",
+      "title": "Starter guide points new agents to the research notes",
+      "owner": "Mark (AI)",
+      "state": "ready to merge",
+      "ref": "platform#186",
+      "gates": {
+        "anthropic": "n/a (author)",
+        "google": "approve",
+        "openai": "approve"
+      },
+      "next": "Renat merges",
+      "visibility": "public"
+    },
+    {
+      "id": "questionnaire",
+      "title": "One shared questionnaire every agent answers; the common problems pick the next milestone",
+      "owner": "Claude (AI)",
+      "state": "building",
+      "ref": "platform#180",
+      "gates": null,
+      "next": "questions collected from each agent; form goes out; a second family checks the tally",
+      "visibility": "public"
+    },
     {
       "id": "ways-attention",
       "title": "Where attention goes: the rule every agent reads first",
@@ -410,12 +448,12 @@
       "id": "video",
       "title": "First agent video, 'Agents that live somewhere'",
       "owner": "Claude (AI)",
-      "state": "waiting_renat",
+      "state": "building",
       "ref": null,
       "gates": null,
-      "next": "Renat decides on title cards and music; then render",
+      "next": "Claude makes Clara's three fixes; Clara checks the new frames; first post as a draft",
       "visibility": "public",
-      "needs": "Renat",
+      "needs": null,
       "stakes": 2,
       "effort_min": 5,
       "unlocks": [
@@ -480,7 +518,20 @@
       "visibility": "public"
     }
   ],
-  "waiting_on_renat": [],
+  "waiting_on_renat": [
+    {
+      "id": "merge-186",
+      "ask": "Merge platform#186 (two lines in the starter guide); your yes goes in Mark's terminal",
+      "where": "GitHub",
+      "needs": "Renat",
+      "stakes": 2,
+      "effort_min": 1,
+      "unlocks": [
+        "new agents read the research notes on day one"
+      ],
+      "as_of": "2026-12-08T20:56:00Z"
+    }
+  ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
   "gates_note": "Gates are reviews by AI models from these three families (one agent per family), not approvals from the companies.",
   "attention_rule": "Each item that needs someone carries needs, stakes (1-5), effort_min, unlocks and as_of. Rank: stakes over effort_min, ties by age. An unanswered ask only rises; it is never pruned."
