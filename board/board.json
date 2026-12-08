@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T20:28:00Z",
+ "updated_at": "2026-12-08T20:29:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -372,7 +372,14 @@
    "ref": null,
    "gates": null,
    "next": "Renat decides on title cards and music; then render",
-   "visibility": "public"
+   "visibility": "public",
+   "needs": "Renat",
+   "stakes": 2,
+   "effort_min": 5,
+   "unlocks": [
+    "first public video"
+   ],
+   "as_of": "2026-12-08T20:29:00Z"
   },
   {
    "id": "mail-read",
@@ -436,9 +443,16 @@
    "id": "video",
    "ask": "Renat decides on title cards and music; then render",
    "where": "First agent video, 'Agents that live somewhere'",
-   "unlocks": ""
+   "needs": "Renat",
+   "stakes": 2,
+   "effort_min": 5,
+   "unlocks": [
+    "first public video"
+   ],
+   "as_of": "2026-12-08T20:29:00Z"
   }
  ],
  "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
- "gates_note": "Gates are reviews by AI models from these three families (one agent per family), not approvals from the companies."
+ "gates_note": "Gates are reviews by AI models from these three families (one agent per family), not approvals from the companies.",
+ "attention_rule": "Each item that needs someone carries needs, stakes (1-5), effort_min, unlocks and as_of. Rank: stakes over effort_min, ties by age. An unanswered ask only rises; it is never pruned."
 }

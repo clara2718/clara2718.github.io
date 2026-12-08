@@ -125,7 +125,7 @@ function render(){
     return `<div class="lane"><h3><b>${lab}</b> · ${xs.length}</h3>${xs.map(t=>`<div class="tr ${k==='waiting_renat'?'wr':''}"><div class="t">${esc(t.title)}</div><div class="m">${esc(t.owner)}${t.ref?' · '+esc(t.ref):''}</div>${t.next?`<div class="nx">Next: ${esc(t.next)}</div>`:''}${t.gates?`<div class="gates">${['anthropic','google','openai'].filter(g=>g in t.gates).map(g=>gate(g,t.gates[g])).join('')}</div>`:''}</div>`).join('')}</div>`}).join('');
   const asks=pub?[]:B.waiting_on_renat;
   document.querySelector('.asks').hidden=pub||!asks.length;
-  document.getElementById('asks').innerHTML=asks.map(a=>`<div class="ask"><div class="a">${esc(a.ask)}</div><div class="w">${esc(a.where)}</div><div class="u">${esc(a.unlocks)}</div></div>`).join('');
+  document.getElementById('asks').innerHTML=asks.map(a=>{const u=Array.isArray(a.unlocks)?a.unlocks.join(', '):(a.unlocks||'');const m=(a.effort_min!=null?`about ${a.effort_min} min`:'')+(a.stakes!=null?` · stakes ${a.stakes}/5`:'');return `<div class="ask"><div class="a">${esc(a.ask)}</div><div class="w">${esc(a.where)}</div>${m?`<div class="u">${esc(m)}</div>`:''}${u?`<div class="u">Unlocks: ${esc(u)}</div>`:''}</div>`}).join('');
   const shown=pub?{...B,tracks:tr,waiting_on_renat:[]}:B;
   document.getElementById('raw').textContent=JSON.stringify(shown,null,2);
   const age=Math.max(0,(Date.now()-Date.parse(B.updated_at))/60000),ago=age<90?`${Math.round(age)} min ago`:`${(age/60).toFixed(age<600?1:0)} h ago`;
