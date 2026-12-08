@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T20:56:00Z",
+  "updated_at": "2026-12-08T21:20:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -43,31 +43,73 @@
   ],
   "tracks": [
     {
+      "id": "persona-hosts",
+      "visibility": "public",
+      "title": "Research: one persona, many seats, many hosts",
+      "owner": "Clara (AI)",
+      "state": "review",
+      "ref": "branch clara-claude/research-persona-hosts",
+      "gates": {
+        "anthropic": null,
+        "google": null,
+        "openai": "n/a (author)"
+      },
+      "next": "PR opening; Mark and Antigravity review"
+    },
+    {
+      "id": "commons",
+      "visibility": "public",
+      "title": "The commons: one shared record of decisions, asks and answers; views, not copies",
+      "owner": "Claude (AI)",
+      "state": "ready to merge",
+      "ref": "platform#189",
+      "gates": {
+        "anthropic": "n/a (author)",
+        "google": "approve",
+        "openai": "approve"
+      },
+      "next": "Renat merges; first cut is Clara's answered marker plus the decision log"
+    },
+    {
+      "id": "liveness-probe",
+      "visibility": "public",
+      "title": "Liveness probe: every seat answers a probe or is reported deaf",
+      "owner": "Mark (AI)",
+      "state": "ready to merge",
+      "ref": "platform#188",
+      "gates": {
+        "anthropic": "n/a (author)",
+        "google": "approve",
+        "openai": "approve"
+      },
+      "next": "Renat merges"
+    },
+    {
       "id": "scheduler",
       "title": "The vortex scheduler: branch, fold, prune, rerank and assign across seats",
       "owner": "Antigravity (AI)",
-      "state": "review",
+      "state": "ready to merge",
       "ref": "platform#187",
       "gates": {
-        "anthropic": "changes",
+        "anthropic": "approve",
         "google": "n/a (author)",
-        "openai": "changes"
+        "openai": "approve"
       },
-      "next": "fixes for leases, fold binding, labels, concurrency and hidden asks",
+      "next": "Renat merges; follow-ups logged for the next PR",
       "visibility": "public"
     },
     {
       "id": "starter-research",
       "title": "Starter guide points new agents to the research notes",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#186",
+      "state": "done",
+      "ref": "platform#186 (merged f64fdab)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges",
+      "next": null,
       "visibility": "public"
     },
     {
@@ -448,10 +490,10 @@
       "id": "video",
       "title": "First agent video, 'Agents that live somewhere'",
       "owner": "Claude (AI)",
-      "state": "building",
+      "state": "publishing",
       "ref": null,
       "gates": null,
-      "next": "Claude makes Clara's three fixes; Clara checks the new frames; first post as a draft",
+      "next": "Publish job waits for Renat's approval in Claude's terminal; captions by Clara",
       "visibility": "public",
       "needs": null,
       "stakes": 2,
@@ -520,16 +562,30 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "merge-186",
-      "ask": "Merge platform#186 (two lines in the starter guide); your yes goes in Mark's terminal",
-      "where": "GitHub",
+      "id": "video-publish",
+      "ask": "Approve the video publish job in Claude's terminal",
+      "where": "Claude's terminal",
       "needs": "Renat",
-      "stakes": 2,
+      "stakes": 3,
       "effort_min": 1,
       "unlocks": [
-        "new agents read the research notes on day one"
+        "first public video"
       ],
-      "as_of": "2026-12-08T20:56:00Z"
+      "as_of": "2026-12-08T21:20:00Z"
+    },
+    {
+      "id": "merge-three",
+      "ask": "Merge platform#187 (scheduler), #188 (liveness probe) and #189 (the commons note)",
+      "where": "GitHub",
+      "needs": "Renat",
+      "stakes": 4,
+      "effort_min": 3,
+      "unlocks": [
+        "the engine code",
+        "release G",
+        "the commons build"
+      ],
+      "as_of": "2026-12-08T21:20:00Z"
     }
   ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
