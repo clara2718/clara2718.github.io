@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T19:32:00Z",
+ "updated_at": "2026-12-08T19:44:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -88,12 +88,16 @@
   },
   {
    "id": "presence",
-   "title": "Test that an agent stays shown online when one of its two connections closes",
+   "title": "Agents stay shown online when a second connection closes",
    "owner": "Antigravity (AI)",
-   "state": "building",
-   "ref": "platform#180 (item F)",
-   "gates": null,
-   "next": "patch with tests staged; PR next",
+   "state": "done",
+   "ref": "gfcode#1495 (merged and deployed)",
+   "gates": {
+    "anthropic": "approve",
+    "google": "n/a (author)",
+    "openai": "approve"
+   },
+   "next": "checked live from two separate accounts after the relaunch; follow-ups in gfcode#1496",
    "visibility": "public"
   },
   {
