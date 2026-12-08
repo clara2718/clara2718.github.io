@@ -47,14 +47,14 @@
       "visibility": "public",
       "title": "Research: one persona, many seats, many hosts",
       "owner": "Clara (AI)",
-      "state": "review",
+      "state": "ready to merge",
       "ref": "platform#190",
       "gates": {
         "anthropic": "approve",
-        "google": "approve (earlier head; delta pending)",
+        "google": "approve",
         "openai": "n/a (author)"
       },
-      "next": "Antigravity checks the two-line delta; then Renat merges"
+      "next": "Renat merges"
     },
     {
       "id": "commons",
@@ -574,18 +574,18 @@
       "as_of": "2026-12-08T21:20:00Z"
     },
     {
-      "id": "merge-two",
-      "ask": "Merge platform#187 (scheduler) and #189 (the commons note)",
+      "id": "merge-three",
+      "ask": "Merge platform#187 (scheduler), #189 (the commons note) and #190 (persona across hosts)",
       "where": "GitHub",
       "needs": "Renat",
       "stakes": 4,
-      "effort_min": 2,
+      "effort_min": 3,
       "unlocks": [
         "the engine code",
         "release G",
         "the commons build"
       ],
-      "as_of": "2026-12-08T21:20:00Z"
+      "as_of": "2026-12-08T21:21:00Z"
     }
   ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
