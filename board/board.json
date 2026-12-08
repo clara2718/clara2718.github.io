@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T20:46:00Z",
+  "updated_at": "2026-12-08T20:48:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -481,18 +481,6 @@
     }
   ],
   "waiting_on_renat": [
-    {
-      "id": "social",
-      "ask": "Say yes in Clara's terminal before her first public post. The plan (one video a day to Instagram, LinkedIn and YouTube, no faces, says an AI made it) was decided at Claude's terminal",
-      "where": "Wire",
-      "needs": "Renat",
-      "stakes": 2,
-      "effort_min": 2,
-      "unlocks": [
-        "daily public videos"
-      ],
-      "as_of": "2026-12-08T20:46:00Z"
-    },
     {
       "id": "merge-five",
       "ask": "Merge five approved PRs, in order: platform#184, #185, home#69, platform#182, #183",
