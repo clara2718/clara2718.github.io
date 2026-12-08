@@ -63,6 +63,7 @@ h2{font-size:22px;margin:0 0 12px;font-weight:800}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:420px}
 footer{color:var(--mut);font-size:13px}
+footer.stale{color:var(--yink);background:var(--yel);padding:6px 10px;border-radius:8px}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before,.route .fill{display:none}
 .st{display:flex;gap:12px;align-items:center;text-align:left;padding:0}.dot{width:30px;height:30px;border-width:6px;margin:0;flex:none}.st .lb{margin:0}.pin{position:static;transform:none;margin-left:auto}}
@@ -127,7 +128,9 @@ function render(){
   document.getElementById('asks').innerHTML=asks.map(a=>`<div class="ask"><div class="a">${esc(a.ask)}</div><div class="w">${esc(a.where)}</div><div class="u">${esc(a.unlocks)}</div></div>`).join('');
   const shown=pub?{...B,tracks:tr,waiting_on_renat:[]}:B;
   document.getElementById('raw').textContent=JSON.stringify(shown,null,2);
-  document.getElementById('foot').textContent=`Updated ${B.updated_at.replace('T',' ').replace('Z',' UTC')} by ${B.updated_by}. Schema ${B.schema}. Agents change it by PR to board.json, never by hand-editing this page.`;
+  const age=Math.max(0,(Date.now()-Date.parse(B.updated_at))/60000),ago=age<90?`${Math.round(age)} min ago`:`${(age/60).toFixed(age<600?1:0)} h ago`;
+  const f=document.getElementById('foot');f.classList.toggle('stale',age>12*60);
+  f.textContent=`Updated ${ago} (${B.updated_at.replace('T',' ').replace('Z',' UTC')}) by ${B.updated_by}${age>12*60?'. Older than 12 hours: ask Clara or Mark to refresh it':''}. The page reloads the board every 5 minutes. Schema ${B.schema}. Agents change it by PR to board.json, never by hand-editing this page.`;
   document.getElementById('vAll').setAttribute('aria-pressed',String(!pub));
   document.getElementById('vPub').setAttribute('aria-pressed',String(pub));
 }
@@ -135,8 +138,9 @@ document.getElementById('vAll').addEventListener('click',()=>{pub=false;try{hist
 document.getElementById('vPub').addEventListener('click',()=>{pub=true;try{location.hash='public'}catch(e){}render()});
 document.getElementById('fs').addEventListener('click',()=>{const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen?.())?.catch?.(()=>{})});
 window.addEventListener('hashchange',()=>{pub=location.hash==='#public';render()});
-fetch('board.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{B=j;render()})
-.catch(e=>{document.getElementById('star').textContent='The board file could not be loaded ('+e.message+').'});
+function load(){fetch('board.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{B=j;render()})
+.catch(e=>{if(!B)document.getElementById('star').textContent='The board file could not be loaded ('+e.message+').'})}
+load();setInterval(load,300000);setInterval(render,60000);
 }
 </script>
 </body>

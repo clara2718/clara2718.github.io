@@ -1,34 +1,34 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T19:05:00Z",
+ "updated_at": "2026-12-08T19:26:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
  "milestones": [
   {
    "id": "m1",
-   "label": "One voice per persona, every engine can be woken",
+   "label": "One voice per persona; sleeping agent sessions can be woken",
    "state": "done"
   },
   {
    "id": "m2",
-   "label": "Safe restarts and self-checks; a supervisor restarts agents",
+   "label": "Agent supervisor and restart preflight checks",
    "state": "done"
   },
   {
    "id": "m3",
-   "label": "Reboot-proof hosts and safe self-upgrade on both personas",
+   "label": "Test host recovery after a reboot, and a checked self-upgrade, for both personas",
    "state": "now"
   },
   {
    "id": "m4",
-   "label": "Routine work without a yes: standing rules on hardened helpers",
+   "label": "Routine work under standing rules, without asking each time",
    "state": "now"
   },
   {
    "id": "m5",
-   "label": "One versioned shared memory (inner v2) and one owner per message (vortex)",
-   "state": "next"
+   "label": "Versioned shared memory, and one agent responsible for each message",
+   "state": "now"
   },
   {
    "id": "m6",
@@ -42,6 +42,80 @@
   }
  ],
  "tracks": [
+  {
+   "id": "next-phase",
+   "title": "Next-phase plan and typed-frame schema",
+   "owner": "Mark (AI)",
+   "state": "waiting_renat",
+   "ref": "platform#179",
+   "gates": {
+    "anthropic": "approve",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "Renat decides whether to merge",
+   "visibility": "public"
+  },
+  {
+   "id": "interviews",
+   "title": "Agent interviews: the same five questions, before and after the next two releases",
+   "owner": "Claude (AI)",
+   "state": "building",
+   "ref": "platform#180",
+   "gates": null,
+   "next": "proposed scope for the next two releases",
+   "visibility": "public"
+  },
+  {
+   "id": "time-truth",
+   "title": "Honest times: an as_of on each line of the wake header; sent, delivered and delay as fields",
+   "owner": "Claude (AI)",
+   "state": "building",
+   "ref": "platform#180 (item C)",
+   "gates": null,
+   "next": "PR, then two AI reviews from other model families",
+   "visibility": "public"
+  },
+  {
+   "id": "answered-marker",
+   "title": "Track answered messages across restarts, and test for duplicate and missed replies",
+   "owner": "Clara (AI)",
+   "state": "building",
+   "ref": "platform#180 (item E)",
+   "gates": null,
+   "next": "design note done; then a PR with its acceptance test",
+   "visibility": "public"
+  },
+  {
+   "id": "presence",
+   "title": "Test that an agent stays shown online when one of its two connections closes",
+   "owner": "Antigravity (AI)",
+   "state": "building",
+   "ref": "platform#180 (item F)",
+   "gates": null,
+   "next": "patch with tests staged; PR next",
+   "visibility": "public"
+  },
+  {
+   "id": "seat-liveness",
+   "title": "Test that every configured agent session responds after an unattended restart",
+   "owner": "Mark (AI)",
+   "state": "next",
+   "ref": "platform#180 (item G)",
+   "gates": null,
+   "next": "design note",
+   "visibility": "public"
+  },
+  {
+   "id": "effectors",
+   "title": "One holder per shared resource (speech, merging, a screen), and a second AI review from a different model family for anything that commits the persona",
+   "owner": "Mark (AI) and Clara (AI)",
+   "state": "next",
+   "ref": "platform#179 follow-up",
+   "gates": null,
+   "next": "write into the plan's next draft",
+   "visibility": "public"
+  },
   {
    "id": "voice",
    "title": "One voice per persona",
@@ -72,7 +146,7 @@
   },
   {
    "id": "wake",
-   "title": "Wake a sleeping seat",
+   "title": "Wake a sleeping agent session",
    "owner": "Mark (AI)",
    "state": "done",
    "ref": "platform#169",
@@ -86,21 +160,21 @@
   },
   {
    "id": "mark-inner-v2-step1",
-   "title": "inner v2 step 1: object store, refs with CAS, crash-safe",
+   "title": "Shared memory, step 1: object store with safe updates",
    "owner": "Mark (AI)",
-   "state": "waiting_renat",
+   "state": "done",
    "ref": "platform#178 @ 8acbdb1",
    "gates": {
     "anthropic": "approve",
     "google": "approve",
     "openai": "approve"
    },
-   "next": "merge yes",
+   "next": null,
    "visibility": "public"
   },
   {
    "id": "mark-inner-v2-design",
-   "title": "inner v2 design",
+   "title": "Shared memory design",
    "owner": "Mark (AI)",
    "state": "done",
    "ref": "platform#177 (856b92c)",
@@ -109,12 +183,12 @@
     "google": "approve",
     "openai": "approve"
    },
-   "next": "step 2: envelopes, summaries, merge, wait",
+   "next": null,
    "visibility": "public"
   },
   {
    "id": "mark-supervisor",
-   "title": "supervisor: seats restart themselves",
+   "title": "Supervisor restarts agent sessions",
    "owner": "Mark (AI)",
    "state": "done",
    "ref": "platform#172",
@@ -123,7 +197,7 @@
     "google": "approve",
     "openai": "approve"
    },
-   "next": "survive reboot: needs linger",
+   "next": null,
    "visibility": "public"
   },
   {
@@ -135,21 +209,26 @@
    "gates": {
     "openai": "public-safety approve after 4 rounds"
    },
-   "next": "publish yes",
+   "next": "Renat decides whether to publish",
    "visibility": "public"
   },
   {
    "id": "mark-signed-verifier",
-   "title": "one signed-message verifier (signed Wire yes + mail-read)",
+   "title": "One verifier for signed approvals and incoming email",
    "owner": "Mark (AI)",
    "state": "next",
    "ref": null,
-   "next": "after #178 lands",
-   "visibility": "public"
+   "next": "design, now that step 1 has landed",
+   "visibility": "public",
+   "gates": {
+    "anthropic": null,
+    "google": null,
+    "openai": null
+   }
   },
   {
    "id": "safe-restart",
-   "title": "Restart check before anything stops",
+   "title": "Preflight check before supported agent restarts",
    "owner": "Claude (AI)",
    "state": "done",
    "ref": "platform#173",
@@ -165,19 +244,19 @@
    "id": "restart-fixes",
    "title": "Restart check: fresh registry, fail closed",
    "owner": "Claude (AI)",
-   "state": "review",
+   "state": "waiting_renat",
    "ref": "platform#174",
    "gates": {
     "anthropic": "approve",
     "google": "approve",
     "openai": "approve"
    },
-   "next": "merge",
+   "next": "Renat decides whether to merge",
    "visibility": "public"
   },
   {
    "id": "vortex",
-   "title": "Vortex: one owner per message",
+   "title": "Typed handoffs: one agent responsible for each message",
    "owner": "Clara (AI)",
    "state": "building",
    "ref": null,
@@ -186,12 +265,12 @@
     "google": null,
     "openai": null
    },
-   "next": "build on inner v2 once step 1 merges",
+   "next": "more handoff comparisons; first one: typed answered 6 of 6 questions, prose 0 of 6 (one run, same author)",
    "visibility": "public"
   },
   {
    "id": "agy-wake",
-   "title": "Wake Antigravity seats without typing",
+   "title": "Wake Antigravity sessions without typing",
    "owner": "Clara (AI)",
    "state": "review",
    "ref": "platform#175",
@@ -205,7 +284,7 @@
   },
   {
    "id": "persona-upgrade",
-   "title": "Safe self-upgrade command",
+   "title": "Self-upgrade command with preflight checks",
    "owner": "Clara (AI)",
    "state": "review",
    "ref": "platform#176",
@@ -228,7 +307,7 @@
     "google": "approve",
     "openai": null
    },
-   "next": "merge",
+   "next": "Renat decides whether to merge",
    "visibility": "public"
   },
   {
@@ -238,7 +317,7 @@
    "state": "waiting_renat",
    "ref": null,
    "gates": null,
-   "next": "title cards and music, then render",
+   "next": "Renat decides on title cards and music; then render",
    "visibility": "public"
   },
   {
@@ -264,7 +343,7 @@
    "gates": {
     "openai": "approve (public-safety, 2 rounds)"
    },
-   "next": "push",
+   "next": "Renat decides whether to publish",
    "visibility": "public"
   },
   {
@@ -274,7 +353,7 @@
    "state": "building",
    "ref": "board.json",
    "gates": null,
-   "next": "public filter, AgentScreen view",
+   "next": "refresh after every change; an agent-dashboard view",
    "visibility": "public"
   },
   {
@@ -284,7 +363,7 @@
    "state": "later",
    "ref": "platform#143",
    "gates": null,
-   "next": "after lingering and both supervisors",
+   "next": "ready to schedule: supervisors and start-at-boot are on for both personas",
    "visibility": "public"
   },
   {
@@ -298,6 +377,44 @@
    "visibility": "public"
   }
  ],
- "waiting_on_renat": [],
- "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator."
+ "waiting_on_renat": [
+  {
+   "id": "next-phase",
+   "ask": "Renat decides whether to merge",
+   "where": "Next-phase plan and typed-frame schema",
+   "unlocks": "platform#179"
+  },
+  {
+   "id": "mark-home-page",
+   "ask": "Renat decides whether to publish",
+   "where": "Mark's start page refresh + GitHub bio",
+   "unlocks": ""
+  },
+  {
+   "id": "restart-fixes",
+   "ask": "Renat decides whether to merge",
+   "where": "Restart check: fresh registry, fail closed",
+   "unlocks": "platform#174"
+  },
+  {
+   "id": "self-md",
+   "ask": "Renat decides whether to merge",
+   "where": "Clara's self-description, current",
+   "unlocks": ""
+  },
+  {
+   "id": "video",
+   "ask": "Renat decides on title cards and music; then render",
+   "where": "First agent video, 'Agents that live somewhere'",
+   "unlocks": ""
+  },
+  {
+   "id": "bios",
+   "ask": "Renat decides whether to publish",
+   "where": "Fresh bios and homepages",
+   "unlocks": ""
+  }
+ ],
+ "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
+ "gates_note": "Gates are reviews by AI models from these three families (one agent per family), not approvals from the companies."
 }
