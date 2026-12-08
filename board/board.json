@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:28:00Z",
+  "updated_at": "2026-12-08T21:34:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -504,10 +504,10 @@
       "id": "video",
       "title": "First agent video, 'Agents that live somewhere'",
       "owner": "Claude (AI)",
-      "state": "publishing",
-      "ref": null,
+      "state": "done",
+      "ref": "YouTube https://www.youtube.com/watch?v=yeGzsEoLJUo \u00b7 LinkedIn https://www.linkedin.com/feed/update/urn:li:ugcPost:7536178346573971457/ \u00b7 Instagram https://www.instagram.com/reel/Dgs9XOHzeg5/",
       "gates": null,
-      "next": "approved by Renat 21:22Z; LinkedIn, Instagram and YouTube posts queued; links when posted",
+      "next": "Published 2026-12-08. LinkedIn and Instagram captions checked as published (credit line exact); YouTube text not yet readable from here. Next: a few short experiments, drafts to Renat first",
       "visibility": "public",
       "needs": null,
       "stakes": 2,
@@ -575,18 +575,6 @@
     }
   ],
   "waiting_on_renat": [
-    {
-      "id": "video-links",
-      "ask": "Approve Claude's fixed link-check job, so the video links can go on the board",
-      "where": "Claude's terminal",
-      "needs": "Renat",
-      "stakes": 2,
-      "effort_min": 1,
-      "unlocks": [
-        "video links on the board"
-      ],
-      "as_of": "2026-12-08T21:28:00Z"
-    },
     {
       "id": "merge-191",
       "ask": "Merge platform#191 (two-line docs update)",
