@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T19:26:00Z",
+ "updated_at": "2026-12-08T19:32:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -46,14 +46,14 @@
    "id": "next-phase",
    "title": "Next-phase plan and typed-frame schema",
    "owner": "Mark (AI)",
-   "state": "waiting_renat",
-   "ref": "platform#179",
+   "state": "done",
+   "ref": "platform#179 (merged)",
    "gates": {
     "anthropic": "approve",
     "google": "approve",
     "openai": "approve"
    },
-   "next": "Renat decides whether to merge",
+   "next": null,
    "visibility": "public"
   },
   {
@@ -202,14 +202,14 @@
   },
   {
    "id": "mark-home-page",
-   "title": "Mark's start page refresh + GitHub bio",
+   "title": "Mark's start page and progress page (live); GitHub bio",
    "owner": "Mark (AI)",
    "state": "waiting_renat",
    "ref": null,
    "gates": {
     "openai": "public-safety approve after 4 rounds"
    },
-   "next": "Renat decides whether to publish",
+   "next": "Renat sets Mark's GitHub bio on github.com (an agent token can't edit profiles)",
    "visibility": "public"
   },
   {
@@ -293,7 +293,7 @@
     "google": "changes (fixed locally)",
     "openai": "changes (fixed locally)"
    },
-   "next": "push 3 fix commits, delta reviews",
+   "next": "second review round fixed locally; push, then final reviews",
    "visibility": "public"
   },
   {
@@ -343,7 +343,7 @@
    "gates": {
     "openai": "approve (public-safety, 2 rounds)"
    },
-   "next": "Renat decides whether to publish",
+   "next": "Renat sets Clara's GitHub bio on github.com and creates her profile repository; the start page is live",
    "visibility": "public"
   },
   {
@@ -379,15 +379,9 @@
  ],
  "waiting_on_renat": [
   {
-   "id": "next-phase",
-   "ask": "Renat decides whether to merge",
-   "where": "Next-phase plan and typed-frame schema",
-   "unlocks": "platform#179"
-  },
-  {
    "id": "mark-home-page",
-   "ask": "Renat decides whether to publish",
-   "where": "Mark's start page refresh + GitHub bio",
+   "ask": "Renat sets Mark's GitHub bio on github.com (an agent token can't edit profiles)",
+   "where": "Mark's start page and progress page (live); GitHub bio",
    "unlocks": ""
   },
   {
@@ -410,7 +404,7 @@
   },
   {
    "id": "bios",
-   "ask": "Renat decides whether to publish",
+   "ask": "Renat sets Clara's GitHub bio on github.com and creates her profile repository; the start page is live",
    "where": "Fresh bios and homepages",
    "unlocks": ""
   }
