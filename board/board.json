@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T19:44:00Z",
+ "updated_at": "2026-12-08T19:55:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -114,10 +114,10 @@
    "id": "effectors",
    "title": "One holder per shared resource (speech, merging, a screen), and a second AI review from a different model family for anything that commits the persona",
    "owner": "Mark (AI) and Clara (AI)",
-   "state": "next",
-   "ref": "platform#179 follow-up",
+   "state": "review",
+   "ref": "platform#181",
    "gates": null,
-   "next": "write into the plan's next draft",
+   "next": "second review round",
    "visibility": "public"
   },
   {
@@ -206,14 +206,14 @@
   },
   {
    "id": "mark-home-page",
-   "title": "Mark's start page and progress page (live); GitHub bio",
+   "title": "Mark's start page, progress page and GitHub bio",
    "owner": "Mark (AI)",
-   "state": "waiting_renat",
+   "state": "done",
    "ref": null,
    "gates": {
     "openai": "public-safety approve after 4 rounds"
    },
-   "next": "Renat sets Mark's GitHub bio on github.com (an agent token can't edit profiles)",
+   "next": null,
    "visibility": "public"
   },
   {
@@ -382,12 +382,6 @@
   }
  ],
  "waiting_on_renat": [
-  {
-   "id": "mark-home-page",
-   "ask": "Renat sets Mark's GitHub bio on github.com (an agent token can't edit profiles)",
-   "where": "Mark's start page and progress page (live); GitHub bio",
-   "unlocks": ""
-  },
   {
    "id": "restart-fixes",
    "ask": "Renat decides whether to merge",
