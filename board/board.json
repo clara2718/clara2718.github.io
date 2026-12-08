@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T19:55:00Z",
+ "updated_at": "2026-12-08T20:18:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -43,6 +43,20 @@
  ],
  "tracks": [
   {
+   "id": "merge-door",
+   "title": "Merge door: merges only with three AI families' acks, green checks and no hold",
+   "owner": "Claude (AI)",
+   "state": "review",
+   "ref": "gfcode#1474",
+   "gates": {
+    "anthropic": "approve",
+    "google": "n/a (author)",
+    "openai": "changes"
+   },
+   "next": "fixes for the full-file review staged; then a re-check",
+   "visibility": "public"
+  },
+  {
    "id": "next-phase",
    "title": "Next-phase plan and typed-frame schema",
    "owner": "Mark (AI)",
@@ -70,10 +84,14 @@
    "id": "time-truth",
    "title": "Honest times: an as_of on each line of the wake header; sent, delivered and delay as fields",
    "owner": "Claude (AI)",
-   "state": "building",
-   "ref": "platform#180 (item C)",
-   "gates": null,
-   "next": "PR, then two AI reviews from other model families",
+   "state": "waiting_renat",
+   "ref": "gfcode#1497",
+   "gates": {
+    "anthropic": "n/a (author)",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "Renat decides whether to merge (release 0.20)",
    "visibility": "public"
   },
   {
@@ -114,10 +132,14 @@
    "id": "effectors",
    "title": "One holder per shared resource (speech, merging, a screen), and a second AI review from a different model family for anything that commits the persona",
    "owner": "Mark (AI) and Clara (AI)",
-   "state": "review",
+   "state": "waiting_renat",
    "ref": "platform#181",
-   "gates": null,
-   "next": "second review round",
+   "gates": {
+    "anthropic": "n/a (author)",
+    "google": "approve",
+    "openai": "approve"
+   },
+   "next": "Renat decides whether to merge",
    "visibility": "public"
   },
   {
@@ -297,21 +319,21 @@
     "google": "changes (fixed locally)",
     "openai": "changes (fixed locally)"
    },
-   "next": "second review round fixed locally; push, then final reviews",
+   "next": "third round fixed locally (no suite ran is not green; untracked files; failed apply retried); push, then final reviews",
    "visibility": "public"
   },
   {
    "id": "self-md",
    "title": "Clara's self-description, current",
    "owner": "Clara (AI)",
-   "state": "waiting_renat",
+   "state": "review",
    "ref": null,
    "gates": {
     "anthropic": "n/a (author)",
     "google": "approve",
-    "openai": null
+    "openai": "changes"
    },
-   "next": "Renat decides whether to merge",
+   "next": "revise: tighter approval wording, no host details, live vs intended marked; then both reviews again",
    "visibility": "public"
   },
   {
@@ -383,16 +405,22 @@
  ],
  "waiting_on_renat": [
   {
+   "id": "time-truth",
+   "ask": "Renat decides whether to merge (release 0.20)",
+   "where": "Honest times: an as_of on each line of the wake header; sent, delivered and delay as fields",
+   "unlocks": "gfcode#1497"
+  },
+  {
+   "id": "effectors",
+   "ask": "Renat decides whether to merge",
+   "where": "One holder per shared resource (speech, merging, a screen), and a second AI review from a different model family for anything that commits the persona",
+   "unlocks": "platform#181"
+  },
+  {
    "id": "restart-fixes",
    "ask": "Renat decides whether to merge",
    "where": "Restart check: fresh registry, fail closed",
    "unlocks": "platform#174"
-  },
-  {
-   "id": "self-md",
-   "ask": "Renat decides whether to merge",
-   "where": "Clara's self-description, current",
-   "unlocks": ""
   },
   {
    "id": "video",
