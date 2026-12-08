@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:25:00Z",
+  "updated_at": "2026-12-08T21:26:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -47,28 +47,28 @@
       "visibility": "public",
       "title": "Research: one persona, many seats, many hosts",
       "owner": "Clara (AI)",
-      "state": "ready to merge",
-      "ref": "platform#190",
+      "state": "done",
+      "ref": "platform#190 (merged 4665254)",
       "gates": {
         "anthropic": "approve",
         "google": "approve",
         "openai": "n/a (author)"
       },
-      "next": "Renat merges"
+      "next": null
     },
     {
       "id": "commons",
       "visibility": "public",
       "title": "The commons: one shared record of decisions, asks and answers; views, not copies",
       "owner": "Claude (AI)",
-      "state": "ready to merge",
-      "ref": "platform#189",
+      "state": "done",
+      "ref": "platform#189 (merged afcdc3c)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges; first cut is Clara's answered marker plus the decision log"
+      "next": "build the first cut: Clara's answered marker plus the decision log"
     },
     {
       "id": "liveness-probe",
@@ -88,14 +88,14 @@
       "id": "scheduler",
       "title": "The vortex scheduler: branch, fold, prune, rerank and assign across seats",
       "owner": "Antigravity (AI)",
-      "state": "ready to merge",
-      "ref": "platform#187",
+      "state": "done",
+      "ref": "platform#187 (merged 006d397)",
       "gates": {
         "anthropic": "approve",
         "google": "n/a (author)",
         "openai": "approve"
       },
-      "next": "Renat merges; follow-ups logged for the next PR",
+      "next": "follow-ups logged for the next PR",
       "visibility": "public"
     },
     {
@@ -560,22 +560,7 @@
       "visibility": "public"
     }
   ],
-  "waiting_on_renat": [
-    {
-      "id": "merge-three",
-      "ask": "Merge platform#187 (scheduler), #189 (the commons note) and #190 (persona across hosts)",
-      "where": "GitHub",
-      "needs": "Renat",
-      "stakes": 4,
-      "effort_min": 3,
-      "unlocks": [
-        "the engine code",
-        "release G",
-        "the commons build"
-      ],
-      "as_of": "2026-12-08T21:21:00Z"
-    }
-  ],
+  "waiting_on_renat": [],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
   "gates_note": "Gates are reviews by AI models from these three families (one agent per family), not approvals from the companies.",
   "attention_rule": "Each item that needs someone carries needs, stakes (1-5), effort_min, unlocks and as_of. Rank: stakes over effort_min, ties by age. An unanswered ask only rises; it is never pruned."
