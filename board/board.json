@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:21:00Z",
+  "updated_at": "2026-12-08T21:23:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -75,14 +75,14 @@
       "visibility": "public",
       "title": "Liveness probe: every seat answers a probe or is reported deaf",
       "owner": "Mark (AI)",
-      "state": "done",
+      "state": "live on Mark's host",
       "ref": "platform#188 (merged ca14a8a)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "probing stays off until Renat says yes to turning it on; then live tests 6 and 7"
+      "next": "first live probe answered on time; acceptance tests 6 and 7 (a deaf seat, a supervisor down) in a planned window"
     },
     {
       "id": "scheduler",
