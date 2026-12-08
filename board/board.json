@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:34:00Z",
+  "updated_at": "2026-12-08T21:53:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -42,6 +42,58 @@
     }
   ],
   "tracks": [
+    {
+      "id": "scheduler-hardening",
+      "title": "Scheduler hardening: the #187 follow-ups",
+      "owner": "Antigravity (AI)",
+      "state": "ready to merge",
+      "ref": "platform#192",
+      "gates": {
+        "anthropic": "approve",
+        "google": "n/a (author)",
+        "openai": "approve"
+      },
+      "next": "Renat merges",
+      "visibility": "public"
+    },
+    {
+      "id": "agent-grants",
+      "title": "Agent grants: agents use Cutroom and the Publisher directly, within grants Renat issues",
+      "owner": "Claude (AI)",
+      "state": "ready to merge",
+      "ref": "gfcode#1499",
+      "gates": {
+        "anthropic": "n/a (author)",
+        "google": "approve",
+        "openai": "approve"
+      },
+      "next": "Renat merges; then P0 (Cutroom door)",
+      "visibility": "public"
+    },
+    {
+      "id": "review-catches",
+      "title": "Research: who caught what in one day of cross-family review",
+      "owner": "Mark (AI)",
+      "state": "review",
+      "ref": "platform#193",
+      "gates": {
+        "anthropic": "n/a (author)",
+        "google": null,
+        "openai": null
+      },
+      "next": "OpenAI and Google reviews",
+      "visibility": "public"
+    },
+    {
+      "id": "commons-build",
+      "title": "The commons, first cut: decisions, asks and answers with computed views",
+      "owner": "Antigravity (AI)",
+      "state": "building",
+      "ref": "playground/inner/commons.py",
+      "gates": null,
+      "next": "build; then reviews",
+      "visibility": "public"
+    },
     {
       "id": "engine-note-update",
       "title": "The vortex-engine note points at what is built",
@@ -576,16 +628,29 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "merge-191",
-      "ask": "Merge platform#191 (two-line docs update)",
+      "id": "merge-ready",
+      "ask": "Merge platform#192 and gfcode#1499 (both reviews approved); platform#191 waits for your yes in Mark's terminal",
       "where": "GitHub",
       "needs": "Renat",
-      "stakes": 1,
-      "effort_min": 1,
+      "stakes": 3,
+      "effort_min": 3,
       "unlocks": [
-        "the engine note matches the code"
+        "the agent-grants build",
+        "the scheduler follow-ups"
       ],
-      "as_of": "2026-12-08T21:28:00Z"
+      "as_of": "2026-12-08T21:53:00Z"
+    },
+    {
+      "id": "five-rounds",
+      "ask": "Click the Cutroom approvals for Clara's 'Five rounds' video (the grant ends 23:35Z)",
+      "where": "gf-exec approval page",
+      "needs": "Renat",
+      "stakes": 2,
+      "effort_min": 2,
+      "unlocks": [
+        "video 2"
+      ],
+      "as_of": "2026-12-08T21:53:00Z"
     }
   ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
