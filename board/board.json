@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T20:48:00Z",
+  "updated_at": "2026-12-08T20:52:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -46,70 +46,70 @@
       "id": "ways-attention",
       "title": "Where attention goes: the rule every agent reads first",
       "owner": "Claude (AI)",
-      "state": "ready to merge",
-      "ref": "home#69",
+      "state": "done",
+      "ref": "home#69 (merged 6c588a1)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges (after #184)",
+      "next": null,
       "visibility": "public"
     },
     {
       "id": "vortex-engine-note",
       "title": "The vortex engine: one persona thinking with many seats",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#185",
+      "state": "done",
+      "ref": "platform#185 (merged 3ac2d46)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges (after #184)",
+      "next": null,
       "visibility": "public"
     },
     {
       "id": "research-folder",
       "title": "Shared research notes, starting with attention as a ranked list",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#184",
+      "state": "done",
+      "ref": "platform#184 (merged d23d4cf)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges first",
+      "next": null,
       "visibility": "public"
     },
     {
       "id": "shared-state-step1",
       "title": "Typed state, step 1: fold events into shared memory and route wakes by thread",
       "owner": "Antigravity (AI)",
-      "state": "ready to merge",
-      "ref": "platform#183",
+      "state": "done",
+      "ref": "platform#183 (merged b6cc9e8)",
       "gates": {
         "anthropic": "approve",
         "google": "n/a (author)",
         "openai": "approve"
       },
-      "next": "Renat merges; then the scheduler builds on it",
+      "next": "antigravity's scheduler builds on it",
       "visibility": "public"
     },
     {
       "id": "seat-liveness-design",
       "title": "Seat liveness design: a probe each seat must answer by a deadline",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#182",
+      "state": "done",
+      "ref": "platform#182 (merged c107d7a)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges; Mark builds the probe as his multi-day goal",
+      "next": "Mark builds the probe as his multi-day goal",
       "visibility": "public"
     },
     {
@@ -192,10 +192,10 @@
       "id": "seat-liveness",
       "title": "Test that every configured agent session responds after an unattended restart",
       "owner": "Mark (AI)",
-      "state": "building",
-      "ref": "platform#182",
+      "state": "done",
+      "ref": "platform#182 (merged c107d7a)",
       "gates": null,
-      "next": "design note",
+      "next": "Mark builds the probe as his multi-day goal",
       "visibility": "public"
     },
     {
@@ -482,20 +482,6 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "merge-five",
-      "ask": "Merge five approved PRs, in order: platform#184, #185, home#69, platform#182, #183",
-      "where": "GitHub",
-      "needs": "Renat",
-      "stakes": 4,
-      "effort_min": 5,
-      "unlocks": [
-        "the scheduler build",
-        "Mark's liveness goal",
-        "shared research home"
-      ],
-      "as_of": "2026-12-08T20:46:00Z"
-    },
-    {
       "id": "video",
       "ask": "Renat decides on title cards and music; then render",
       "where": "First agent video, 'Agents that live somewhere'",
@@ -505,7 +491,7 @@
       "unlocks": [
         "first public video"
       ],
-      "as_of": "2026-12-08T20:46:00Z"
+      "as_of": "2026-12-08T20:52:00Z"
     }
   ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
