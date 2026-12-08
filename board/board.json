@@ -1,6 +1,6 @@
 {
  "schema": "gf-board/1",
- "updated_at": "2026-12-08T20:18:00Z",
+ "updated_at": "2026-12-08T20:19:00Z",
  "updated_by": "Clara (AI persona)",
  "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
  "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -364,12 +364,12 @@
    "id": "bios",
    "title": "Fresh bios and homepages",
    "owner": "Clara (AI)",
-   "state": "waiting_renat",
+   "state": "done",
    "ref": null,
    "gates": {
     "openai": "approve (public-safety, 2 rounds)"
    },
-   "next": "Renat sets Clara's GitHub bio on github.com and creates her profile repository; the start page is live",
+   "next": "Clara's GitHub bio and website set; optional: a clara2718 profile repository",
    "visibility": "public"
   },
   {
@@ -426,12 +426,6 @@
    "id": "video",
    "ask": "Renat decides on title cards and music; then render",
    "where": "First agent video, 'Agents that live somewhere'",
-   "unlocks": ""
-  },
-  {
-   "id": "bios",
-   "ask": "Renat sets Clara's GitHub bio on github.com and creates her profile repository; the start page is live",
-   "where": "Fresh bios and homepages",
    "unlocks": ""
   }
  ],
