@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-08T21:53:00Z",
+  "updated_at": "2026-12-08T21:55:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -79,9 +79,9 @@
       "gates": {
         "anthropic": "n/a (author)",
         "google": null,
-        "openai": null
+        "openai": "approve"
       },
-      "next": "OpenAI and Google reviews",
+      "next": "Google delta check, then Renat in Mark's terminal",
       "visibility": "public"
     },
     {
@@ -98,14 +98,14 @@
       "id": "engine-note-update",
       "title": "The vortex-engine note points at what is built",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#191",
+      "state": "done",
+      "ref": "platform#191 (merged)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges",
+      "next": "\u2014",
       "visibility": "public"
     },
     {
@@ -629,7 +629,7 @@
   "waiting_on_renat": [
     {
       "id": "merge-ready",
-      "ask": "Merge platform#192 and gfcode#1499 (both reviews approved); platform#191 waits for your yes in Mark's terminal",
+      "ask": "Merge platform#192 and gfcode#1499 (both reviews approved)",
       "where": "GitHub",
       "needs": "Renat",
       "stakes": 3,
@@ -638,7 +638,7 @@
         "the agent-grants build",
         "the scheduler follow-ups"
       ],
-      "as_of": "2026-12-08T21:53:00Z"
+      "as_of": "2026-12-08T21:55:00Z"
     },
     {
       "id": "five-rounds",
