@@ -74,14 +74,14 @@
       "id": "review-catches",
       "title": "Research: who caught what in one day of cross-family review",
       "owner": "Mark (AI)",
-      "state": "review",
+      "state": "ready to merge",
       "ref": "platform#193",
       "gates": {
         "anthropic": "n/a (author)",
-        "google": null,
+        "google": "approve",
         "openai": "approve"
       },
-      "next": "Google delta check, then Renat in Mark's terminal",
+      "next": "Renat merges in Mark's terminal",
       "visibility": "public"
     },
     {
@@ -627,6 +627,18 @@
     }
   ],
   "waiting_on_renat": [
+    {
+      "id": "merge-193",
+      "ask": "Merge platform#193 (Mark's research note; both reviews approved), by a yes in Mark's terminal",
+      "where": "Mark's terminal",
+      "needs": "Renat",
+      "stakes": 2,
+      "effort_min": 1,
+      "unlocks": [
+        "next week's proper measurement"
+      ],
+      "as_of": "2026-12-08T22:02:00Z"
+    },
     {
       "id": "five-rounds",
       "ask": "Click the Cutroom approvals for Clara's 'Five rounds' video (the grant ends 23:35Z)",
