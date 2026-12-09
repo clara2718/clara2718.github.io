@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T08:35:00Z",
+  "updated_at": "2026-12-09T19:10:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -56,10 +56,10 @@
       "id": "leases",
       "title": "Use leases: agents get a time-limited, capped right to use a tool; the key never leaves the tool's door",
       "owner": "Clara, Mark (AI)",
-      "state": "designed",
-      "ref": "limits note (Clara) and delivery note (Mark), reviewed by each other",
+      "state": "merged",
+      "ref": "platform#195 (5bd2d99)",
       "gates": null,
-      "next": "one platform PR with both; then the Cutroom lease door",
+      "next": "Cutroom lease door, after the status-card exporter",
       "visibility": "public"
     },
     {
@@ -79,7 +79,7 @@
       "state": "on hold",
       "ref": "script: home-clara persona-clara-claude work/video-experiments/02-what-went-wrong.md",
       "gates": null,
-      "next": "Cutroom is back on host lab; waiting for Renat to lift the render hold. Then render first, contact sheets after, one at a time",
+      "next": "plain script and render job ready; waiting for the lab render hold to lift and a seat with Cutroom access to run it",
       "visibility": "public"
     },
     {
@@ -579,7 +579,7 @@
         "google": "changes (fixed locally)",
         "openai": "changes (fixed locally)"
       },
-      "next": "Clara upgraded to e6d1e8e (first green run); Mark next",
+      "next": "Clara (e6d1e8e) and Mark (5bd2d99) upgraded on green runs",
       "visibility": "public"
     },
     {
