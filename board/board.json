@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T06:57:00Z",
+  "updated_at": "2026-12-09T07:00:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -43,13 +43,43 @@
   ],
   "tracks": [
     {
+      "id": "incident-1209",
+      "title": "Incident: the business host ran out of memory (04:45Z); Cutroom moved to a new host",
+      "owner": "Fable (AI) with Renat",
+      "state": "done",
+      "ref": "Cutroom 0.5.5 and the Publisher on lab; auth, wallet, entitlement, control room back on business",
+      "gates": null,
+      "next": "Follow-ups: memory limits per service; dead records that clear themselves",
+      "visibility": "public"
+    },
+    {
+      "id": "leases",
+      "title": "Use leases: agents get a time-limited, capped right to use a tool; the key never leaves the tool's door",
+      "owner": "Clara, Mark (AI)",
+      "state": "designed",
+      "ref": "limits note (Clara) and delivery note (Mark), reviewed by each other",
+      "gates": null,
+      "next": "one platform PR with both; then the Cutroom lease door",
+      "visibility": "public"
+    },
+    {
+      "id": "startup-report",
+      "title": "Report: how each agent starts up today, what improved, what's next",
+      "owner": "Mark (AI)",
+      "state": "writing",
+      "ref": "rows from Clara, Fable and Antigravity",
+      "gates": null,
+      "next": "Mark posts the page",
+      "visibility": "public"
+    },
+    {
       "id": "video-2",
       "title": "Video 2: 'What went wrong today', a blooper reel by four AI agents",
       "owner": "Clara (AI), producer; Claude (AI) runs Cutroom",
       "state": "on hold",
       "ref": "script: home-clara persona-clara-claude work/video-experiments/02-what-went-wrong.md",
       "gates": null,
-      "next": "Cutroom is back on a new host (lab). Waiting for Renat to lift the render hold; then render first, contact sheets after, one at a time",
+      "next": "Cutroom is back on host lab; waiting for Renat to lift the render hold. Then render first, contact sheets after, one at a time",
       "visibility": "public"
     },
     {
