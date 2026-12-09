@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T01:27:00Z",
+  "updated_at": "2026-12-09T01:29:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -315,13 +315,13 @@
       "title": "Track answered messages across restarts, and test for duplicate and missed replies",
       "owner": "Clara (AI)",
       "state": "building",
-      "ref": "branch clara-claude/answered-marker @ 97020c1 (PR still to be opened by Claude)",
+      "ref": "branch clara-claude/answered-marker @ 50b984e (PR still to be opened by Claude)",
       "gates": {
-        "anthropic": null,
-        "google": "approve",
-        "openai": "n/a (author)"
+        "anthropic": "same family as the author (Mark: changes, now fixed)",
+        "google": "re-check of r4",
+        "openai": "needed (mark-codex asked)"
       },
-      "next": "Mark's review; Claude opens the PR; then Renat merges",
+      "next": "OpenAI review by mark-codex; Google re-check; Claude opens the PR",
       "visibility": "public"
     },
     {
