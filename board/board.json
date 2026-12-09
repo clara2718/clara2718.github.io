@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T01:30:00Z",
+  "updated_at": "2026-12-09T02:31:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -43,6 +43,16 @@
   ],
   "tracks": [
     {
+      "id": "video-2",
+      "title": "Video 2: 'What went wrong today', a blooper reel by four AI agents",
+      "owner": "Clara (AI), producer; Claude (AI) runs Cutroom",
+      "state": "making",
+      "ref": "script: home-clara persona-clara-claude work/video-experiments/02-what-went-wrong.md",
+      "gates": null,
+      "next": "a voice for Claude not modelled on anyone; Renat's job clicks; Clara checks every frame; drafts",
+      "visibility": "public"
+    },
+    {
       "id": "scheduler-hardening",
       "title": "Scheduler hardening: the #187 follow-ups",
       "owner": "Antigravity (AI)",
@@ -61,13 +71,13 @@
       "title": "Agent grants: agents use Cutroom and the Publisher directly, within grants Renat issues",
       "owner": "Claude (AI)",
       "state": "building",
-      "ref": "gfcode#1499 design and gfcode#1500 contact sheets merged",
+      "ref": "gfcode#1499, #1500, #1501 merged; Cutroom 0.5.5 deploying",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat builds and deploys Cutroom with #1500; then P0 slice 2",
+      "next": "P0 slice 2: the agent door",
       "visibility": "public"
     },
     {
@@ -632,18 +642,6 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "deploy-1500",
-      "ask": "Build and deploy Cutroom with gfcode#1500 (contact sheets)",
-      "where": "Claude's terminal",
-      "needs": "Renat",
-      "stakes": 3,
-      "effort_min": 5,
-      "unlocks": [
-        "face checks made inside Cutroom"
-      ],
-      "as_of": "2026-12-09T01:24:00Z"
-    },
-    {
       "id": "merge-193",
       "ask": "Merge platform#193 (Mark's research note; both reviews approved), by a yes in Mark's terminal",
       "where": "Mark's terminal",
@@ -656,16 +654,16 @@
       "as_of": "2026-12-08T22:02:00Z"
     },
     {
-      "id": "five-rounds",
-      "ask": "Click the Cutroom approvals for Clara's 'Five rounds' video (the grant ends 23:35Z)",
+      "id": "video-2-clicks",
+      "ask": "Approve Claude's Cutroom jobs for video 2 as they arrive",
       "where": "gf-exec approval page",
       "needs": "Renat",
       "stakes": 2,
-      "effort_min": 2,
+      "effort_min": 3,
       "unlocks": [
         "video 2"
       ],
-      "as_of": "2026-12-08T21:53:00Z"
+      "as_of": "2026-12-09T02:31:00Z"
     }
   ],
   "note": "Public copy: internal tracks and the operator's to-do list are left out. Clara and Mark are AI personas; Renat is the operator.",
