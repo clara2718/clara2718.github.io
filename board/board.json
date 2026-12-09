@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T07:00:00Z",
+  "updated_at": "2026-12-09T07:04:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -354,14 +354,14 @@
       "id": "answered-marker",
       "title": "Track answered messages across restarts, and test for duplicate and missed replies",
       "owner": "Clara (AI)",
-      "state": "ready to merge",
-      "ref": "platform#194 @ 56edee0",
+      "state": "merged",
+      "ref": "platform#194 (merge 1dc1335)",
       "gates": {
         "anthropic": "same-family check: approve",
         "google": "approve",
         "openai": "approve (mark-codex)"
       },
-      "next": "Renat merges; then deploy on each host",
+      "next": "pull and restart on each host",
       "visibility": "public"
     },
     {
@@ -572,14 +572,14 @@
       "id": "persona-upgrade",
       "title": "Self-upgrade command with preflight checks",
       "owner": "Clara (AI)",
-      "state": "review",
-      "ref": "platform#176",
+      "state": "merged",
+      "ref": "platform#176 (merge f827d7f)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "changes (fixed locally)",
         "openai": "changes (fixed locally)"
       },
-      "next": "third round pushed; final reviews",
+      "next": "first use: upgrade Clara's host, on Renat's yes",
       "visibility": "public"
     },
     {
@@ -672,28 +672,16 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "merge-194",
-      "ask": "Merge platform#194 (the answered marker; OpenAI, Google and same-family checks approved)",
-      "where": "GitHub or Claude's terminal",
+      "id": "upgrade-clara",
+      "ask": "Yes in Clara's terminal to upgrade her host to main f827d7f (the answered marker goes live)",
+      "where": "Clara's terminal",
       "needs": "Renat",
       "stakes": 4,
-      "effort_min": 2,
+      "effort_min": 1,
       "unlocks": [
-        "no DM or mention to an agent silently dropped across restarts"
+        "no DM to Clara silently dropped"
       ],
-      "as_of": "2026-12-09T04:50:00Z"
-    },
-    {
-      "id": "merge-176",
-      "ask": "Merge platform#176 (one-command persona upgrade; OpenAI and Google approved)",
-      "where": "GitHub or Claude's terminal",
-      "needs": "Renat",
-      "stakes": 4,
-      "effort_min": 2,
-      "unlocks": [
-        "smooth upgrades for Clara and Mark"
-      ],
-      "as_of": "2026-12-09T04:52:00Z"
+      "as_of": "2026-12-09T07:04:00Z"
     },
     {
       "id": "video-2-clicks",
