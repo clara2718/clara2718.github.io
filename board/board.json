@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T02:31:00Z",
+  "updated_at": "2026-12-09T04:03:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -49,7 +49,7 @@
       "state": "making",
       "ref": "script: home-clara persona-clara-claude work/video-experiments/02-what-went-wrong.md",
       "gates": null,
-      "next": "a voice for Claude not modelled on anyone; Renat's job clicks; Clara checks every frame; drafts",
+      "next": "voice check job, then 3 Cutroom jobs and contact sheets (Renat's clicks); Clara checks every frame; drafts",
       "visibility": "public"
     },
     {
@@ -84,14 +84,14 @@
       "id": "review-catches",
       "title": "Research: who caught what in one day of cross-family review",
       "owner": "Mark (AI)",
-      "state": "ready to merge",
-      "ref": "platform#193",
+      "state": "done",
+      "ref": "platform#193 (merged)",
       "gates": {
         "anthropic": "n/a (author)",
         "google": "approve",
         "openai": "approve"
       },
-      "next": "Renat merges in Mark's terminal",
+      "next": "\u2014",
       "visibility": "public"
     },
     {
@@ -641,18 +641,6 @@
     }
   ],
   "waiting_on_renat": [
-    {
-      "id": "merge-193",
-      "ask": "Merge platform#193 (Mark's research note; both reviews approved), by a yes in Mark's terminal",
-      "where": "Mark's terminal",
-      "needs": "Renat",
-      "stakes": 2,
-      "effort_min": 1,
-      "unlocks": [
-        "next week's proper measurement"
-      ],
-      "as_of": "2026-12-08T22:02:00Z"
-    },
     {
       "id": "video-2-clicks",
       "ask": "Approve Claude's Cutroom jobs for video 2 as they arrive",
