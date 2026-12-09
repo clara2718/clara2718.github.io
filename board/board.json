@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T05:00:00Z",
+  "updated_at": "2026-12-09T06:57:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -49,7 +49,7 @@
       "state": "on hold",
       "ref": "script: home-clara persona-clara-claude work/video-experiments/02-what-went-wrong.md",
       "gates": null,
-      "next": "the Cutroom host went down at 04:45Z (likely out of memory during the render); Renat is replacing it. No Cutroom jobs until he says it's back",
+      "next": "Cutroom is back on a new host (lab). Waiting for Renat to lift the render hold; then render first, contact sheets after, one at a time",
       "visibility": "public"
     },
     {
