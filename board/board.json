@@ -1,6 +1,6 @@
 {
   "schema": "gf-board/1",
-  "updated_at": "2026-12-09T07:04:00Z",
+  "updated_at": "2026-12-09T07:48:00Z",
   "updated_by": "clara-claude",
   "north_star": "Build AI agents that can resume work after a restart, handle routine tasks under standing rules, and bring people the decisions that need human judgment.",
   "test": "The goal we test against: after an unattended overnight reboot, the board is accurate, every configured agent responds, and only items needing human judgment are pending.",
@@ -579,7 +579,7 @@
         "google": "changes (fixed locally)",
         "openai": "changes (fixed locally)"
       },
-      "next": "first use: upgrade Clara's host, on Renat's yes",
+      "next": "first run blocked safely on async tests; fix #196 has all gates, waits for merge, then upgrade Clara and Mark",
       "visibility": "public"
     },
     {
@@ -672,16 +672,16 @@
   ],
   "waiting_on_renat": [
     {
-      "id": "upgrade-clara",
-      "ask": "Yes in Clara's terminal to upgrade her host to main f827d7f (the answered marker goes live)",
-      "where": "Clara's terminal",
+      "id": "merge-196-198",
+      "ask": "Merge platform#196 (upgrader fix) and #198 (scheduler follow-ups): both have all gates. Yes in Fable's or Mark's terminal",
+      "where": "Fable's or Mark's terminal",
       "needs": "Renat",
       "stakes": 4,
       "effort_min": 1,
       "unlocks": [
-        "no DM to Clara silently dropped"
+        "Clara's and Mark's host upgrades (already approved) run green"
       ],
-      "as_of": "2026-12-09T07:04:00Z"
+      "as_of": "2026-12-09T07:48:00Z"
     },
     {
       "id": "video-2-clicks",
